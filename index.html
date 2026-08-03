@@ -54,6 +54,9 @@
   @keyframes intro-bars { from { transform: scaleY(0.12); } to { transform: scaleY(1); } }
   @keyframes intro-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes pub-rise { from { transform: translateY(72px) scale(0.965); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (max-width: 980px) {
+    [data-sticky-col] { position: static !important; top: auto !important; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -302,9 +305,84 @@
         </div>
       </section>
 
+      <section id="pipeline" ref="{{ filmSectionRef }}" style="position: relative; margin-top: clamp(80px, 3.5rem + 6.5vw, 160px); height: 470vh; background: #0B0908;">
+        <div style="position: sticky; top: 0; height: 100vh; overflow: clip;">
+
+          <canvas ref="{{ filmRef }}" aria-hidden="true" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%;"></canvas>
+
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 66%; pointer-events: none; background: linear-gradient(180deg, rgba(11,9,8,0) 0%, rgba(11,9,8,0.55) 34%, rgba(11,9,8,0.9) 66%, rgba(11,9,8,0.98) 100%);"></div>
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 28%; pointer-events: none; background: linear-gradient(180deg, rgba(11,9,8,0.86) 0%, rgba(11,9,8,0) 100%);"></div>
+
+          <div style="position: absolute; top: clamp(26px, 4.5vh, 54px); left: 0; right: 0; padding: 0 clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px;">
+            <div>
+              <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF8A3A;">// one continuous run</p>
+              <h2 style="margin-top: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(28px, 1.4rem + 1.8vw, 44px); line-height: 1.1; letter-spacing: -0.018em; color: #F5F1ED;">Inside the pipeline</h2>
+            </div>
+            <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B92A1; font-variant-numeric: tabular-nums;">03</p>
+          </div>
+
+          <div style="position: absolute; left: 0; right: 0; bottom: clamp(30px, 6vh, 70px); padding: 0 clamp(20px, 4vw, 56px);">
+            <div style="position: relative; min-height: 268px;">
+              <div data-film-cap="0" style="position: absolute; left: 0; bottom: 0; right: 0; opacity: 0; transform: translateY(14px); transition: opacity 420ms cubic-bezier(0.16,1,0.3,1), transform 420ms cubic-bezier(0.16,1,0.3,1);">
+                <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #FF8A3A;">01 — ingest</p>
+                <h3 style="margin-top: 12px; max-width: 22ch; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(26px, 1.2rem + 1.8vw, 46px); line-height: 1.1; letter-spacing: -0.022em; color: #FFFFFF; text-wrap: balance;">16,384 raw claims, none of them labelled</h3>
+                <p style="margin-top: 14px; max-width: 46ch; font-size: clamp(14px, 0.85rem + 0.2vw, 16.5px); line-height: 1.65; color: #C6BDB5; text-wrap: pretty;">Vietnamese fact-checking had no multi-hop benchmark. Every project I ship starts here — with the dataset that does not exist yet.</p>
+                <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">Vietnamese NLP</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">GCP</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">Gemini 2.5</span>
+                </div>
+              </div>
+              <div data-film-cap="1" style="position: absolute; left: 0; bottom: 0; right: 0; opacity: 0; transform: translateY(14px); transition: opacity 420ms cubic-bezier(0.16,1,0.3,1), transform 420ms cubic-bezier(0.16,1,0.3,1);">
+                <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #FF8A3A;">02 — structure</p>
+                <h3 style="margin-top: 12px; max-width: 22ch; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(26px, 1.2rem + 1.8vw, 46px); line-height: 1.1; letter-spacing: -0.022em; color: #FFFFFF; text-wrap: balance;">Every claim carries its evidence chain</h3>
+                <p style="margin-top: 14px; max-width: 46ch; font-size: clamp(14px, 0.85rem + 0.2vw, 16.5px); line-height: 1.65; color: #C6BDB5; text-wrap: pretty;">A generation pipeline builds four-hop reasoning samples, and an evaluation framework rejects the chains that do not hold before a model ever sees them.</p>
+                <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">Chain-of-thought</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">16K+ samples</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">Validated</span>
+                </div>
+              </div>
+              <div data-film-cap="2" style="position: absolute; left: 0; bottom: 0; right: 0; opacity: 0; transform: translateY(14px); transition: opacity 420ms cubic-bezier(0.16,1,0.3,1), transform 420ms cubic-bezier(0.16,1,0.3,1);">
+                <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #FF8A3A;">03 — train</p>
+                <h3 style="margin-top: 12px; max-width: 22ch; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(26px, 1.2rem + 1.8vw, 46px); line-height: 1.1; letter-spacing: -0.022em; color: #FFFFFF; text-wrap: balance;">The smallest model that beats the baseline</h3>
+                <p style="margin-top: 14px; max-width: 46ch; font-size: clamp(14px, 0.85rem + 0.2vw, 16.5px); line-height: 1.65; color: #C6BDB5; text-wrap: pretty;">Qwen 2.5 and Llama-3 fine-tuned over a FAISS index. A loss curve only means something next to a stated baseline — here it lands at 87.03% F1.</p>
+                <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">Qwen 2.5</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">Llama-3</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">FAISS</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">RAG</span>
+                </div>
+              </div>
+              <div data-film-cap="3" style="position: absolute; left: 0; bottom: 0; right: 0; opacity: 0; transform: translateY(14px); transition: opacity 420ms cubic-bezier(0.16,1,0.3,1), transform 420ms cubic-bezier(0.16,1,0.3,1);">
+                <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #FF8A3A;">04 — serve</p>
+                <h3 style="margin-top: 12px; max-width: 22ch; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(26px, 1.2rem + 1.8vw, 46px); line-height: 1.1; letter-spacing: -0.022em; color: #FFFFFF; text-wrap: balance;">Async inference, weights loaded on demand</h3>
+                <p style="margin-top: 14px; max-width: 46ch; font-size: clamp(14px, 0.85rem + 0.2vw, 16.5px); line-height: 1.65; color: #C6BDB5; text-wrap: pretty;">FastAPI endpoints orchestrate LLM workflows through Ollama with dynamic model loading, so serving never depends on a pinned static file.</p>
+                <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">FastAPI</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">Ollama</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">Docker</span>
+                </div>
+              </div>
+              <div data-film-cap="4" style="position: absolute; left: 0; bottom: 0; right: 0; opacity: 0; transform: translateY(14px); transition: opacity 420ms cubic-bezier(0.16,1,0.3,1), transform 420ms cubic-bezier(0.16,1,0.3,1);">
+                <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #FF8A3A;">05 — track</p>
+                <h3 style="margin-top: 12px; max-width: 22ch; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(26px, 1.2rem + 1.8vw, 46px); line-height: 1.1; letter-spacing: -0.022em; color: #FFFFFF; text-wrap: balance;">Reproducible or it did not happen</h3>
+                <p style="margin-top: 14px; max-width: 46ch; font-size: clamp(14px, 0.85rem + 0.2vw, 16.5px); line-height: 1.65; color: #C6BDB5; text-wrap: pretty;">Every run lands in MLflow and DVC on DagsHub with CI/CD through GitHub Actions. If someone else cannot re-run it, I do not report it.</p>
+                <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;">
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">MLflow</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">DVC</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">DagsHub</span>
+                  <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #E6DCD4; border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 12px;">GitHub Actions</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="process" style="margin-top: clamp(80px, 3.5rem + 6.5vw, 160px); background: #12141A; color: #F6F7F9;">
         <div style="max-width: 1200px; margin: 0 auto; padding: clamp(80px, 3.5rem + 6.5vw, 160px) 24px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start;">
-          <div style="flex: 1 1 320px; position: sticky; top: 96px;">
+          <div data-sticky-col="" style="flex: 1 1 320px; position: sticky; top: 96px;">
             <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #F0A167;">// forward pass</p>
             <h2 style="margin-top: 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(37px, 1.8rem + 2.4vw, 49px); line-height: 1.1; letter-spacing: -0.015em;">How I work</h2>
             <p style="margin-top: 20px; max-width: 40ch; font-size: 17px; line-height: 1.6; color: #A8AFBE; text-wrap: pretty;">Every project I ship runs the same pipeline. The dataset comes first — most of my results come from building the benchmark nobody had yet.</p>
@@ -328,7 +406,7 @@
             <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF8A3A;">// the short version</p>
             <h2 style="margin-top: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(37px, 1.8rem + 2.4vw, 49px); line-height: 1.1; letter-spacing: -0.015em;">About</h2>
           </div>
-          <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B92A1; font-variant-numeric: tabular-nums;">03</p>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B92A1; font-variant-numeric: tabular-nums;">04</p>
         </div>
         <div style="padding-top: 48px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start;">
           <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; max-width: 60ch;">
@@ -353,7 +431,7 @@
             <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF8A3A;">// toolchain</p>
             <h2 style="margin-top: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(37px, 1.8rem + 2.4vw, 49px); line-height: 1.1; letter-spacing: -0.015em;">Skills</h2>
           </div>
-          <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B92A1; font-variant-numeric: tabular-nums;">04</p>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B92A1; font-variant-numeric: tabular-nums;">05</p>
         </div>
         <div style="padding-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px 64px;">
           <sc-for list="{{ skillGroups }}" as="g" hint-placeholder-count="4">
@@ -375,7 +453,7 @@
             <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #FF8A3A;">// track record</p>
             <h2 style="margin-top: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(37px, 1.8rem + 2.4vw, 49px); line-height: 1.1; letter-spacing: -0.015em;">Timeline</h2>
           </div>
-          <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B92A1; font-variant-numeric: tabular-nums;">05</p>
+          <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B92A1; font-variant-numeric: tabular-nums;">06</p>
         </div>
         <ul style="padding-top: 8px;">
           <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="5">
@@ -445,7 +523,7 @@
             <figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8B92A1; text-align: center; line-height: 1.7; padding: 24px;">{{ detail.imageSlot }}</figcaption>
           </figure>
         </div>
-        <aside style="flex: 0 1 320px; min-width: 260px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; background: #131417; padding: 24px; position: sticky; top: 96px;">
+        <aside data-sticky-col="" style="flex: 0 1 320px; min-width: 260px; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; background: #131417; padding: 24px; position: sticky; top: 96px;">
           <p style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8B92A1;">Stack</p>
           <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
             <sc-for list="{{ detail.stackList }}" as="t" hint-placeholder-count="6">
@@ -483,7 +561,7 @@
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C0551F&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#C0551F&quot;,&quot;#FF6A1F&quot;,&quot;#0E7C8B&quot;,&quot;#1F5FA8&quot;],&quot;section&quot;:&quot;Theme&quot;},&quot;heroPhrases&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;AI Engineer|Multimodal Systems|RAG Engineer|MLOps Builder&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C0551F&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#C0551F&quot;,&quot;#FF6A1F&quot;,&quot;#0E7C8B&quot;,&quot;#1F5FA8&quot;],&quot;section&quot;:&quot;Theme&quot;},&quot;heroPhrases&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;AI Engineer|Multimodal Systems|RAG Engineer|MLOps Builder&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;filmFrames&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:240,&quot;min&quot;:48,&quot;max&quot;:600,&quot;step&quot;:12,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Scroll film&quot;,&quot;unit&quot;:&quot;frames&quot;}}">
 class Component extends DCLogic {
   state = { view: 'index', typed: 'AI Engineer', navDark: true };
 
@@ -536,6 +614,341 @@ class Component extends DCLogic {
     this.indexRef = React.createRef();
     this.diagramRef = React.createRef();
     this._scroll = 0;
+    this.filmRef = React.createRef();
+    this.filmSectionRef = React.createRef();
+    this._film = { frame: -1, stage: -1 };
+    this._lastView = 'index';
+    this.buildFilmPoints();
+  }
+
+  FILM_FRAMES() {
+    const n = parseInt(this.props.filmFrames, 10);
+    return Math.max(48, Math.min(600, isNaN(n) ? 240 : n));
+  }
+
+  buildFilmPoints() {
+    const N = 108, LAYERS = [6, 18, 30, 30, 18, 6];
+    let seed = 9301;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const pts = [];
+    let li = 0, lo = 0;
+    for (let i = 0; i < N; i++) {
+      const a = rnd() * Math.PI * 2, rr = 0.62 + rnd() * 0.55;
+      const col = i % 12, row = Math.floor(i / 12);
+      while (lo >= LAYERS[li]) { li++; lo = 0; }
+      const layerX = 0.13 + (li / (LAYERS.length - 1)) * 0.74;
+      const layerY = LAYERS[li] === 1 ? 0.38 : 0.10 + (lo / (LAYERS[li] - 1)) * 0.60;
+      const ring = rnd() * Math.PI * 2, ringR = 0.012 + rnd() * 0.05;
+      const lrow = i % 9, lcol = Math.floor(i / 9);
+      pts.push({
+        ax: 0.5 + Math.cos(a) * rr * 0.95, ay: 0.5 + Math.sin(a) * rr * 0.8,
+        bx: 0.24 + (col / 11) * 0.52, by: 0.18 + (row / 8) * 0.64,
+        cx: layerX, cy: layerY, layer: li, slot: lo,
+        dx: 0.26 + Math.cos(ring) * ringR * 0.7, dy: 0.44 + Math.sin(ring) * ringR,
+        ex: 0.36 + (lcol / 11) * 0.50, ey: 0.16 + (lrow / 8) * 0.68,
+        d: Math.floor(i / 12) / 8, chain: i % 18 < 4, chainStart: i % 18 === 0, r: 1.9 + rnd() * 1.5
+      });
+      lo++;
+    }
+    this._pts = pts;
+    this._layers2 = LAYERS;
+  }
+
+  stopFilm() {
+    if (this.onFilmScroll) { window.removeEventListener('scroll', this.onFilmScroll); this.onFilmScroll = null; }
+    if (this._filmResize) { window.removeEventListener('resize', this._filmResize); this._filmResize = null; }
+    if (this._fro) { this._fro.disconnect(); this._fro = null; }
+    if (this._fio) { this._fio.disconnect(); this._fio = null; }
+    cancelAnimationFrame(this._fraf);
+    cancelAnimationFrame(this._fretry);
+    clearTimeout(this._fretryT);
+    this._fraf = null;
+  }
+
+  startFilm() {
+    this.stopFilm();
+    const self = this;
+    const cv = this.filmRef.current, host = this.filmSectionRef.current;
+    if (!cv || !host) return;
+    this._fctx = cv.getContext('2d');
+    const resize = () => {
+      const r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) {
+        cancelAnimationFrame(this._fretry);
+        clearTimeout(this._fretryT);
+        this._fretry = requestAnimationFrame(resize);
+        this._fretryT = setTimeout(resize, 120);
+        return;
+      }
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * dpr);
+      cv.height = Math.round(r.height * dpr);
+      this._fw = r.width; this._fh = r.height;
+      this._fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this._film.frame = -1;
+      this.tickFilm();
+    };
+    this._filmResize = resize;
+    this._caps = Array.from(host.querySelectorAll('[data-film-cap]'));
+    resize();
+    if (window.ResizeObserver) {
+      this._fro = new ResizeObserver(resize);
+      this._fro.observe(cv);
+    }
+    window.addEventListener('resize', resize);
+    this._fnear = true;
+    const near = () => {
+      const r = host.getBoundingClientRect();
+      return r.bottom > -240 && r.top < window.innerHeight + 240;
+    };
+    const loop = () => {
+      this._fraf = requestAnimationFrame(loop);
+      if (near()) this.tickFilm();
+    };
+    cancelAnimationFrame(this._fraf);
+    loop();
+    this.onFilmScroll = () => { self._film.frame = -1; self.tickFilm(); };
+    window.addEventListener('scroll', this.onFilmScroll, { passive: true });
+  }
+
+  pollFilm() {
+    const cv = this.filmRef.current, host = this.filmSectionRef.current;
+    if (!cv || !host) return;
+    if (!this._fctx || !this._fw || !cv.width) { this.startFilm(); return; }
+    const r = host.getBoundingClientRect();
+    if (r.bottom > -240 && r.top < window.innerHeight + 240) this.tickFilm();
+  }
+
+  tickFilm() {
+    const host = this.filmSectionRef.current, cv = this.filmRef.current;
+    if (!host || !cv || !this._fctx || !this._fw) return;
+    const r = host.getBoundingClientRect();
+    const span = r.height - window.innerHeight;
+    const raw = span > 0 ? -r.top / span : 0;
+    const p = Math.max(0, Math.min(1, raw));
+    const FR = this.FILM_FRAMES();
+    const frame = Math.round(p * (FR - 1));
+    if (frame === this._film.frame) return;
+    this._film.frame = frame;
+    const tt = frame / (FR - 1);
+    try { this.drawFilm(tt); } catch (e) { this._ferr = String(e) + ' | ' + (e.stack || '').split('\n')[1]; }
+    if (this._caps && this._caps.length) {
+      const BEATS = [0, 0.19, 0.45, 0.66, 0.86];
+      let si = 0;
+      while (si < BEATS.length - 1 && tt >= BEATS[si + 1]) si++;
+      if (si !== this._capActive) {
+        this._capActive = si;
+        this._caps.forEach((el, i) => {
+          el.style.opacity = i === si ? '1' : '0';
+          el.style.transform = i === si ? 'none' : 'translateY(14px)';
+        });
+      }
+    }
+  }
+
+  drawFilm(t) {
+    const ctx = this._fctx, W = this._fw, H = this._fh;
+    const MONO = '"JetBrains Mono", monospace';
+    const seg = (a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+    const ez = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const mix = (a, b, k) => a + (b - a) * k;
+    const wide = W > 780;
+    const x0 = wide ? 0.28 : 0.05, xs = wide ? 0.70 : 0.90;
+    const y0 = wide ? 0.05 : 0.07, ys = wide ? 0.60 : 0.52;
+    const X = (u) => W * (x0 + u * xs), Y = (v) => H * (y0 + v * ys);
+    const sc = Math.max(0.72, Math.min(1.25, (W * xs) / 900));
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0B0908';
+    ctx.fillRect(0, 0, W, H);
+    const gcx = X(0.5), gcy = Y(0.42);
+    const gr = ctx.createRadialGradient(gcx, gcy, 0, gcx, gcy, Math.max(W, H) * 0.62);
+    gr.addColorStop(0, 'rgba(255,122,47,0.15)');
+    gr.addColorStop(0.45, 'rgba(255,110,36,0.05)');
+    gr.addColorStop(1, 'rgba(255,110,36,0)');
+    ctx.fillStyle = gr;
+    ctx.fillRect(0, 0, W, H);
+
+    const gridIn = ez(seg(0.04, 0.16)), gridOut = ez(seg(0.30, 0.40));
+    const ga = gridIn * (1 - gridOut) * 0.3;
+    if (ga > 0.004) {
+      ctx.strokeStyle = 'rgba(255,255,255,' + ga.toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      for (let c = 0; c <= 12; c++) {
+        const x = Math.round(X(0.24 + ((c - 0.5) / 11) * 0.52)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(x, Y(0.125)); ctx.lineTo(x, Y(0.875)); ctx.stroke();
+      }
+      for (let rw = 0; rw <= 9; rw++) {
+        const y = Math.round(Y(0.18 + ((rw - 0.5) / 8) * 0.64)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(X(0.2164), y); ctx.lineTo(X(0.7836), y); ctx.stroke();
+      }
+    }
+
+    const pos = this._pts.map((q) => {
+      const d = q.d;
+      const p1 = ez(seg(0.01 + d * 0.05, 0.14 + d * 0.05));
+      const p2 = ez(seg(0.31 + d * 0.04, 0.45 + d * 0.04));
+      const p3 = ez(seg(0.63 + d * 0.03, 0.72 + d * 0.03));
+      const p4 = ez(seg(0.82 + d * 0.04, 0.92 + d * 0.04));
+      let x = q.ax, y = q.ay;
+      x = mix(x, q.bx, p1); y = mix(y, q.by, p1);
+      x = mix(x, q.cx, p2); y = mix(y, q.cy, p2);
+      x = mix(x, q.dx, p3); y = mix(y, q.dy, p3);
+      x = mix(x, q.ex, p4); y = mix(y, q.ey, p4);
+      return { x: X(x), y: Y(y), q: q, live: p1 };
+    });
+
+    const netA = ez(seg(0.33, 0.48)) * (1 - ez(seg(0.60, 0.69)));
+    if (netA > 0.01) {
+      const byLayer = {};
+      pos.forEach((p) => { (byLayer[p.q.layer] = byLayer[p.q.layer] || []).push(p); });
+      ctx.lineWidth = 1;
+      for (let l = 0; l < this._layers2.length - 1; l++) {
+        const a = byLayer[l] || [], b = byLayer[l + 1] || [];
+        for (let i = 0; i < a.length; i += a.length > 12 ? 2 : 1) {
+          for (let j = 0; j < b.length; j += b.length > 12 ? 4 : 2) {
+            ctx.strokeStyle = (i + j) % 6 === 0
+              ? 'rgba(255,138,58,' + (netA * 0.38).toFixed(3) + ')'
+              : 'rgba(255,255,255,' + (netA * 0.13).toFixed(3) + ')';
+            ctx.beginPath(); ctx.moveTo(a[i].x, a[i].y); ctx.lineTo(b[j].x, b[j].y); ctx.stroke();
+          }
+        }
+      }
+      const flow = seg(0.46, 0.64);
+      if (flow > 0 && flow < 1) {
+        for (let l = 0; l < this._layers2.length - 1; l++) {
+          const a = byLayer[l] || [], b = byLayer[l + 1] || [];
+          const local = Math.max(0, Math.min(1, flow * (this._layers2.length - 1) - l));
+          if (local <= 0 || local >= 1) continue;
+          for (let i = 0; i < a.length; i += 2) {
+            const bb = b[(i * 3) % b.length]; if (!bb) continue;
+            ctx.fillStyle = 'rgba(255,138,58,' + (0.85 * Math.sin(local * Math.PI)).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(mix(a[i].x, bb.x, local), mix(a[i].y, bb.y, local), 2 * sc, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    const chainA = ez(seg(0.17, 0.24)) * (1 - ez(seg(0.31, 0.39)));
+    if (chainA > 0.01) {
+      ctx.strokeStyle = 'rgba(255,122,47,' + chainA.toFixed(3) + ')';
+      ctx.lineWidth = 1.4;
+      pos.forEach((p, i) => {
+        if (!p.q.chainStart) return;
+        const run = [pos[i], pos[i + 1], pos[i + 2], pos[i + 3]].filter(Boolean);
+        ctx.beginPath();
+        run.forEach((n, j) => { j ? ctx.lineTo(n.x, n.y) : ctx.moveTo(n.x, n.y); });
+        ctx.stroke();
+      });
+    }
+
+    pos.forEach((p) => {
+      const alive = 0.18 + p.live * 0.82;
+      if (p.q.chain) {
+        ctx.fillStyle = 'rgba(255,138,58,' + (alive * 0.18).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, (p.q.r + 3.4) * sc, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = p.q.chain
+        ? 'rgba(255,150,74,' + alive.toFixed(3) + ')'
+        : 'rgba(241,237,233,' + (alive * 0.78).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.q.r * sc, 0, Math.PI * 2); ctx.fill();
+    });
+
+    const lossA = ez(seg(0.44, 0.52)) * (1 - ez(seg(0.62, 0.70)));
+    if (lossA > 0.02 && wide) {
+      const bx = X(0.66), by = Y(0.80), bw = X(0.96) - bx, bh = Y(0.96) - by;
+      const drawn = Math.max(0, Math.min(1, seg(0.46, 0.64)));
+      ctx.strokeStyle = 'rgba(255,255,255,' + (lossA * 0.18).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(Math.round(bx) + 0.5, Math.round(by) + 0.5, bw, bh);
+      ctx.strokeStyle = 'rgba(255,122,47,' + lossA.toFixed(3) + ')';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i <= 60; i++) {
+        const u = i / 60; if (u > drawn) break;
+        const loss = 0.06 + 0.86 * Math.exp(-u * 3.4) + Math.sin(u * 22) * 0.02 * (1 - u);
+        const px = bx + u * bw, py = by + (1 - Math.min(1, loss)) * bh;
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(245,241,237,' + (lossA * 0.45).toFixed(3) + ')';
+      ctx.font = '10px ' + MONO;
+      ctx.fillText('VAL LOSS', bx + 9, by + 16);
+    }
+
+    const serveA = ez(seg(0.66, 0.74)) * (1 - ez(seg(0.84, 0.92)));
+    if (serveA > 0.02) {
+      const cx = X(0.26), cy = Y(0.44), gap = (Y(1) - Y(0)) * 0.12;
+      for (let i = 0; i < 3; i++) {
+        const ph = (seg(0.66, 0.86) * 3 + i / 3) % 1;
+        ctx.strokeStyle = 'rgba(255,122,47,' + (serveA * (1 - ph) * 0.5).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(cx, cy, (22 + ph * 78) * sc, 0, Math.PI * 2); ctx.stroke();
+      }
+      const ends = ['QWEN 2.5', 'LLAMA-3', 'PHOGPT-4B', 'EMBEDDER'];
+      const ex = X(0.60);
+      ends.forEach((lb, i) => {
+        const y = cy + (i - 1.5) * gap;
+        ctx.strokeStyle = 'rgba(255,255,255,' + (serveA * 0.22).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx + 34 * sc, cy); ctx.lineTo(ex, y); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,138,58,' + (serveA * 0.55).toFixed(3) + ')';
+        ctx.strokeRect(Math.round(ex) + 0.5, Math.round(y) - 3.5, 7, 7);
+        ctx.fillStyle = 'rgba(245,241,237,' + (serveA * 0.62).toFixed(3) + ')';
+        ctx.font = '10px ' + MONO;
+        ctx.fillText(lb, ex + 16, y + 4);
+        const ph = (seg(0.68, 0.88) * 2.4 + i / 4) % 1;
+        ctx.fillStyle = 'rgba(255,138,58,' + (serveA * Math.sin(ph * Math.PI)).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(mix(cx + 34 * sc, ex, ph), mix(cy, y, ph), 2.2 * sc, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(245,241,237,' + (serveA * 0.6).toFixed(3) + ')';
+      ctx.font = '10px ' + MONO;
+      ctx.fillText('FASTAPI \u00b7 ASYNC', cx, cy + 74 * sc);
+      ctx.textAlign = 'left';
+    }
+
+    const logA = ez(seg(0.86, 0.96));
+    if (logA > 0.02) {
+      ctx.font = '10px ' + MONO;
+      ctx.fillStyle = 'rgba(245,241,237,' + (logA * 0.42).toFixed(3) + ')';
+      ctx.fillText('MLFLOW \u00b7 DVC \u00b7 DAGSHUB \u2014 9 TRACKED RUNS', X(0.14), Y(0.06));
+      for (let i = 0; i < 9; i++) {
+        if (logA * 9.6 < i) break;
+        const y = Math.round(Y(0.16 + (i / 8) * 0.68)) + 0.5;
+        ctx.strokeStyle = 'rgba(255,255,255,' + (logA * 0.12).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(X(0.34), y); ctx.lineTo(X(0.88), y); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,122,47,' + logA.toFixed(3) + ')';
+        ctx.fillText('run ' + String(i + 1).padStart(2, '0') + ' \u2713', X(0.14), y + 3.5);
+        if (wide) {
+          ctx.fillStyle = 'rgba(245,241,237,' + (logA * 0.4).toFixed(3) + ')';
+          ctx.fillText('f1 ' + (0.792 + (i % 5) * 0.016).toFixed(3), X(0.90), y + 3.5);
+        }
+      }
+    }
+
+    const read = [
+      { at: 0.19, k: 'samples', v: Math.round(seg(0.02, 0.19) * 16384).toLocaleString('en-US') },
+      { at: 0.45, k: 'evidence hops', v: Math.min(4, Math.floor(seg(0.19, 0.45) * 5)) + ' / 4' },
+      { at: 0.66, k: 'val loss', v: (2.41 - seg(0.45, 0.66) * 2.13).toFixed(2) },
+      { at: 0.86, k: 'p95 latency', v: Math.round(240 - seg(0.66, 0.86) * 154) + ' ms' },
+      { at: 1.01, k: 'f1 \u00b7 held-out', v: (seg(0.86, 1) * 87.03).toFixed(2) + ' %' }
+    ].find((r) => t < r.at);
+    if (read) {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(245,241,237,0.42)';
+      ctx.font = '10px ' + MONO;
+      ctx.fillText(read.k.toUpperCase(), W - 24, Y(-0.02));
+      ctx.fillStyle = '#FF7A2F';
+      ctx.font = '500 26px "Space Grotesk", sans-serif';
+      ctx.fillText(read.v, W - 24, Y(-0.02) + 30);
+      ctx.textAlign = 'left';
+    }
   }
 
   data() {
@@ -714,6 +1127,9 @@ class Component extends DCLogic {
     }
     this.startTyping();
     this.startParallax();
+    this.startFilm();
+    clearInterval(this._fpoll);
+    this._fpoll = setInterval(() => this.pollFilm(), 160);
   }
 
   startParallax() {
@@ -758,12 +1174,21 @@ class Component extends DCLogic {
   componentDidUpdate(prevProps, prevState) {
     const prev = prevState ? prevState.view : this._lastView;
     if (prev !== this.state.view && this._collect) this._collect();
+    if (prev && prev !== this.state.view && this.state.view === 'index') {
+      this._film.frame = -1;
+      this.startFilm();
+      clearTimeout(this._frearm);
+      this._frearm = setTimeout(() => this.startFilm(), 120);
+    }
     this._lastView = this.state.view;
   }
 
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
     if (this.onMove) window.removeEventListener('pointermove', this.onMove);
+    this.stopFilm();
+    clearInterval(this._fpoll);
+    clearTimeout(this._frearm);
     cancelAnimationFrame(this._raf);
     cancelAnimationFrame(this._traf);
     cancelAnimationFrame(this._praf);
@@ -810,6 +1235,8 @@ class Component extends DCLogic {
       trailInnerRef: this.trailInnerRef,
       indexRef: this.indexRef,
       diagramRef: this.diagramRef,
+      filmRef: this.filmRef,
+      filmSectionRef: this.filmSectionRef,
       projects,
       detail: Object.assign({}, detail, { stackList: detail.tags }),
       nextProject: { title: next.title, href: '#' + next.slug, open: this.open(next.slug) },
